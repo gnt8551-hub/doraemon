@@ -9,24 +9,8 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: gradle/actions/setup-gradle@v3
-        with:
-          gradle-version: 8.1.1
-      - name: Extract zip
-        run: |
-          unzip -o source.zip -d mod_src
-          if [ -f "mod_src/build.gradle" ] || [ -f "mod_src/build.gradle.kts" ]; then
-            cp -r mod_src/* .
-          else
-            SUBDIR=$(find mod_src -maxdepth 2 -name "build.gradle*" | head -n 1 | xargs dirname)
-            [ -n "$SUBDIR" ] && cp -r "$SUBDIR"/* .
-          fi
-      - name: Build mod jar
-        run: chmod +x ./
+      - run: unzip -o doraemon-java.zip && (./gradlew build || gradle build)
       - uses: actions/upload-artifact@v4
         with:
-          name: doraemon-jar
-          path: gradle build
-            build/libs/*.jar
-            !build/libs/*-sources.jar
-            !build/libs/*-dev.jar
+          name: mod-jar
+          path: build/libs/*.jar
