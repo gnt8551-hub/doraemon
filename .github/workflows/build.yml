@@ -9,7 +9,7 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: unzip -o doraemon-java.zip && (./gradlew build || gradle build)
+      - run: unzip -o source.zip && (./gradlew build || gradle build)
       - uses: actions/upload-artifact@v4
         with:
           name: mod-jar
