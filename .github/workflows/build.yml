@@ -14,7 +14,7 @@ jobs:
           gradle-version: 8.1.1
       - name: Extract zip
         run: |
-          unzip -o ten-file.zip -d mod_src
+          unzip -o source.zip -d mod_src
           if [ -f "mod_src/build.gradle" ] || [ -f "mod_src/build.gradle.kts" ]; then
             cp -r mod_src/* .
           else
