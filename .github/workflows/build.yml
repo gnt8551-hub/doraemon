@@ -22,11 +22,11 @@ jobs:
             [ -n "$SUBDIR" ] && cp -r "$SUBDIR"/* .
           fi
       - name: Build mod jar
-        run: chmod +x ./gradlew && ./gradlew build
+        run: chmod +x ./
       - uses: actions/upload-artifact@v4
         with:
           name: doraemon-jar
-          path: |
+          path: gradle build
             build/libs/*.jar
             !build/libs/*-sources.jar
             !build/libs/*-dev.jar
